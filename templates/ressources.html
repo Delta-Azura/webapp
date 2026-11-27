@@ -4,10 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ressources — Lycée Edgar Quinet</title>
+  <link rel="icon" type="image/x-icon" href="../static/unnamed-removebg-preview.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" href="../static/css/content.css">
 </head>
 <body>
   <div class="topbar">
@@ -19,7 +21,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <span class="brand-mark">EQ</span>
+        <img src="../static/unnamed-removebg-preview.png" alt="" width="46" height="46">
         <span class="brand-text">
           <strong>Lycée Edgar Quinet</strong>
           <small>Bourg-en-Bresse</small>
@@ -28,11 +30,54 @@
       <nav class="main-nav" aria-label="Navigation principale">
         <ul>
         <li><a href="index.html">Accueil</a></li>
-        <li><a href="eleve.html">Élève</a></li>
-        <li><a href="etudiant.html">Étudiant</a></li>
-        <li><a href="enseignant.html">Enseignant</a></li>
-        <li><a href="lycee.html">Le lycée</a></li>
-        <li><a href="ressources.html" class="active">Ressources</a></li>
+        <li>
+          <a href="eleve.html">Élève</a>
+          <ul>
+            <li><a href="eleve.html#livret">Livret d'accueil élève</a></li>
+            <li><a href="eleve.html#parcours">Parcours d'intégration</a></li>
+            <li><a href="eleve.html">Vie au lycée</a></li>
+            <li><a href="eleve.html">Règlement intérieur</a></li>
+            <li><a href="eleve.html">Qui contacter ?</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="etudiant.html">Étudiant</a>
+          <ul>
+            <li><a href="etudiant.html#livret">Livrets d'accueil étudiant</a></li>
+            <li><a href="etudiant.html#parcours">Parcours d'intégration</a></li>
+            <li><a href="etudiant.html">Ma formation</a></li>
+            <li><a href="etudiant.html">Stages et entreprises</a></li>
+            <li><a href="etudiant.html">Vie étudiante</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="enseignant.html">Enseignant</a>
+          <ul>
+            <li><a href="enseignant.html#livret">Livret d'accueil enseignant</a></li>
+            <li><a href="enseignant.html">Parcours d'intégration</a></li>
+            <li><a href="enseignant.html">Outils numériques</a></li>
+            <li><a href="enseignant.html">Organisation pédagogique</a></li>
+            <li><a href="enseignant.html">Procédures administratives</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="lycee.html">Le lycée</a>
+          <ul>
+            <li><a href="lycee.html">Présentation et projet d'établissement</a></li>
+            <li><a href="lycee.html">Organigramme</a></li>
+            <li><a href="lycee.html">Filières et formations</a></li>
+            <li><a href="lycee.html">Calendrier de l'année</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="ressources.html" class="active">Ressources</a>
+          <ul>
+            <li><a href="ressources.html#livrets">Livrets d'accueil (PDF)</a></li>
+            <li><a href="ressources.html">Documents administratifs</a></li>
+            <li><a href="ressources.html">FAQ</a></li>
+            <li><a href="ressources.html#projet">Projet parcours élèves et étudiants</a></li>
+          </ul>
+        </li>
         <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -48,10 +93,10 @@
   <section class="section">
     <div class="container">
       <div class="card-grid">
-        <article class="card">
+        <article class="card card-download">
           <h2>Livrets d'accueil (PDF)</h2>
           <p>Tous les livrets d'accueil élève, étudiant et enseignant au format PDF.</p>
-          <a href="#" class="card-link">En savoir plus →</a>
+          <a href="#livrets" class="card-link">Télécharger les livrets →</a>
         </article>
         <article class="card">
           <h2>Documents administratifs</h2>
@@ -63,10 +108,194 @@
           <p>Les réponses aux questions les plus fréquentes.</p>
           <a href="#" class="card-link">En savoir plus →</a>
         </article>
+        <article class="card">
+          <h2>Projet parcours élèves et étudiants</h2>
+          <p>Note de cadrage, liste des acteurs à rencontrer et grille d'entretien de l'équipe projet.</p>
+          <a href="#projet" class="card-link">En savoir plus →</a>
+        </article>
       </div>
     </div>
   </section>
 
+  <section class="section">
+    <div class="container">
+      <div class="group group-download" id="livrets">
+        <div class="group-head">
+          <p class="tag tag-download">Livrets PDF à télécharger</p>
+          <h2>Livrets d'accueil (PDF)</h2>
+        </div>
+        <div class="downloads">
+          <div class="download">
+            <img src="pdf/guide-accueil-eleves-2026-2027.jpg" alt="Couverture : Guide d’accueil des nouveaux élèves" width="120" loading="lazy">
+            <div>
+              <h3>Guide d’accueil des nouveaux élèves</h3>
+              <p class="download-meta">Année scolaire 2026-2027 · PDF, 9 pages, 3,1 Mo</p>
+              <a class="btn-primary" href="pdf/guide-accueil-eleves-2026-2027.pdf" download>Télécharger</a>
+              <a href="pdf/guide-accueil-eleves-2026-2027.pdf" target="_blank" rel="noopener">Ouvrir</a>
+            </div>
+          </div>
+          <div class="download">
+            <img src="pdf/guide-accueil-etudiants-post-bac-2026-2027.jpg" alt="Couverture : Guide d’accueil des étudiants post-bac" width="120" loading="lazy">
+            <div>
+              <h3>Guide d’accueil des étudiants post-bac</h3>
+              <p class="download-meta">Année scolaire 2026-2027 · PDF, 10 pages, 5,1 Mo</p>
+              <a class="btn-primary" href="pdf/guide-accueil-etudiants-post-bac-2026-2027.pdf" download>Télécharger</a>
+              <a href="pdf/guide-accueil-etudiants-post-bac-2026-2027.pdf" target="_blank" rel="noopener">Ouvrir</a>
+            </div>
+          </div>
+          <div class="download">
+            <img src="pdf/livret-accueil-etudiants-bts-cpge.jpg" alt="Couverture : Livret d’accueil étudiants BTS, CPGE" width="120" loading="lazy">
+            <div>
+              <h3>Livret d’accueil étudiants BTS, CPGE</h3>
+              <p class="download-meta">Lycée Edgar Quinet · PDF, 13 pages, 0,9 Mo</p>
+              <a class="btn-primary" href="pdf/livret-accueil-etudiants-bts-cpge.pdf" download>Télécharger</a>
+              <a href="pdf/livret-accueil-etudiants-bts-cpge.pdf" target="_blank" rel="noopener">Ouvrir</a>
+            </div>
+          </div>
+          <div class="download">
+            <img src="pdf/livret-accueil-enseignants.jpg" alt="Couverture : Livret d’accueil des enseignants" width="120" loading="lazy">
+            <div>
+              <h3>Livret d’accueil des enseignants</h3>
+              <p class="download-meta">Lycée Edgar Quinet · PDF, 11 pages, 1,2 Mo</p>
+              <a class="btn-primary" href="pdf/livret-accueil-enseignants.pdf" download>Télécharger</a>
+              <a href="pdf/livret-accueil-enseignants.pdf" target="_blank" rel="noopener">Ouvrir</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="group" id="projet">
+        <div class="group-head">
+          <p class="tag">À consulter en ligne</p>
+          <h2>Projet parcours élèves et étudiants</h2>
+        </div>
+        <details class="doc" id="cadrage">
+          <summary>
+            <h3>NOTE DE CADRAGE</h3>
+            <p class="doc-sub">Parcours Élèves et Étudiants</p>
+          </summary>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th><strong>Rubrique</strong></th>
+                  <th><strong>À compléter par l'équipe</strong></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Nom de l'équipe et cible</td>
+                  <td><strong>Team Parcours Réussite</strong><br>Les nouveaux élèves et les nouveaux étudiants, au moment de leur arrivée.</td>
+                </tr>
+                <tr>
+                  <td>Besoin exprimé par la direction </td>
+                  <td>La direction souhaite accompagner et suivre les élèves et étudiants afin de faciliter leur intégration et leur réussite scolaire.</td>
+                </tr>
+                <tr>
+                  <td>Notre objectif (précis, mesurable, daté)</td>
+                  <td>Livrer le 4 décembre le parcours d’intégration d’un nouvel élève et d’un nouvel étudiant en trois temps, avec un planning de rentrée, un kit de bienvenue et un questionnaire de satisfaction, testé avec un élève et un étudiant arrivés cette année.</td>
+                </tr>
+                <tr>
+                  <td>Ce que nous faisons</td>
+                  <td><ul><li>Identifier les besoins des élèves et étudiants.</li><li>Réaliser des questionnaires pour connaître leurs attentes.</li><li>Créer des supports d'information (affiches, brochures, guides).</li><li>Créer un planning de rentrée.</li></ul></td>
+                </tr>
+                <tr>
+                  <td>Ce que nous ne faisons pas</td>
+                  <td><ul><li>Nous ne prenons pas les décisions à la place de la direction.</li><li>Nous ne remplaçons pas les professeurs ou les conseillers d'orientation.</li><li>Nous ne gérons pas les problèmes personnels des étudiants.</li><li>Nous ne modifions pas les programmes scolaires.</li><li>Nous ne diffusons pas d'informations personnelles ou confidentielles.</li></ul></td>
+                </tr>
+                <tr>
+                  <td>Nos livrables et leur date </td>
+                  <td><ul><li>Jeudi 5 novembre : Note de cadrage,</li><li>Mardi 10 novembre : Parcours d’intégration, liste des acteurs, Check-list,</li><li>Créer des supports d'information,</li><li>Préparation du kit de bienvenue,</li><li>Questionnaire de satisfaction</li></ul></td>
+                </tr>
+                <tr>
+                  <td>Rôles principaux et suppléants</td>
+                  <td><ul><li>Chef de projet : Nur ZINKAL / Suppléante : Salwa </li><li>Référent RH : Salwa ABDELLAOUI Suppléante : Nur</li><li>Rédacteur : Zehra OZSOY Suppléante : Esmanur</li><li>Designer et coordinateur numérique : Esmanur ERDOGAN Suppléante : Zehra</li></ul></td>
+                </tr>
+                <tr>
+                  <td>Nos outils et nos règles (nommage des fichiers, délai de réponse, absences)</td>
+                  <td>Canva : création d'affiches et de brochures.<br>Word : rédaction des documents.<br>Excel : tableaux de suivi et analyse des questionnaires.<br>Nommage des fichiers : EQ5_Parcours_v1_AAAAMMJJ<br>Délai de réponse : Maximum 1 jour.<br>Absences : les absences sont prévenues à l’avance et la suppléante prend en charge ses travaux.</td>
+                </tr>
+                <tr>
+                  <td>Signature de chaque membre</td>
+                  <td>Nur ZINKAL, Esmanur ERDOGAN, Zehra OZSOY, Salwa ABDELLAOUI</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="doc" id="acteurs">
+          <summary>
+            <p class="doc-label">Projet parcours élèves et étudiants</p>
+            <h3>Liste des acteurs à rencontrer</h3>
+          </summary>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fonction à rencontrer</th>
+                  <th>Pourquoi cette personne est utile pour notre cible</th>
+                  <th>Ce que nous souhaitons apprendre</th>
+                  <th>Priorité</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CPE / vie scolaire</td>
+                  <td>La vie scolaire et CPE sont concernées par l’accueil, les règles de vie et le suivi des élèves dans l’établissement.</td>
+                  <td>Les règles et repères à expliquer aux nouveaux élèves, les interlocuteurs utiles et les modalités de suivi.</td>
+                  <td>1 – Très Élevée</td>
+                </tr>
+                <tr>
+                  <td>Nouveaux élèves et étudiants</td>
+                  <td>Les nouveaux arrivants sont concernés car le projet en lui-même consiste à améliorer leur intégration.</td>
+                  <td>Afin de se renseigner de leurs impressions et ressenti sur leur intégration au sein de l’établissement.</td>
+                  <td>2- Élevée</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="doc" id="grille">
+          <summary>
+            <h3>GRILLE D’ENTRETIEN</h3>
+          </summary>
+          <p>Projet : Parcours d'intégration des nouveaux élèves et étudiants au lycée</p>
+          <h4>Introduction</h4>
+          <p>Bonjour, nous sommes l'équipe du projet intégration des nouveaux arrivants au lycée Quinet. Nous sommes en charge du parcours d’intégration pour les élèves et les étudiants. Nous vous remercions pour le temps accordé pour cet entretien qui dure 15 minutes.</p>
+          <h4>Temps 1 – Avant l'arrivée des nouveaux élèves et étudiants</h4>
+          <p><em>« Que se passe-t-il avant l'arrivée d'un nouvel arrivant ? Qui le prévient, et comment ? »</em></p>
+          <ul class="interview">
+            <li>Quelles informations sont transmises aux nouveaux arrivants avant leur arrivée ? Comment ?<span class="answer block"></span></li>
+            <li>Quels documents sont préparés pour faciliter leur intégration (livret d'accueil, planning de rentrée, informations pratiques…) ?<span class="answer block"></span></li>
+          </ul>
+          <h4>Temps 2 – Le jour de l'arrivée</h4>
+          <p><em>« Comment se déroule son premier jour ? Quels documents reçoit-il ? Qui l'accueille ? »</em></p>
+          <ul class="interview">
+            <li>Comment se déroule concrètement le premier jour des nouveaux élèves et étudiants ?<span class="answer block"></span></li>
+            <li>Qui est chargé de les accueillir et de les orienter dans l'établissement ?<span class="answer block"></span></li>
+            <li>Les nouveaux arrivants reçoivent-ils un livret d'accueil ou un support contenant les informations essentielles, quels documents reçoivent-ils, quels documents ou supports vous sembleraient indispensables dans un parcours d'intégration ?<span class="answer block"></span></li>
+          </ul>
+          <h4>Temps 3 – Les premiers mois</h4>
+          <p><em>« Qui le suit après son arrivée ? Y a-t-il des points réguliers ? »</em></p>
+          <ul class="interview">
+            <li>Quel suivi est mis en place après l'arrivée des nouveaux élèves et étudiants ?<span class="answer block"></span></li>
+            <li>Des points réguliers sont-ils organisés pour vérifier leur intégration et leur adaptation ?<span class="answer block"></span></li>
+            <li>Comment les équipes repèrent-elles les élèves qui rencontrent des difficultés d'adaptation ?<span class="answer block"></span></li>
+          </ul>
+          <h4>Difficultés et attentes</h4>
+          <p><em>« Qu'est-ce qui manque aujourd'hui ? Que devrait absolument contenir notre livrable ? »</em></p>
+          <ul class="interview">
+            <li>Quelles sont les difficultés les plus fréquentes rencontrées par les nouveaux élèves et étudiants dans leurs parcours d’intégration ?<span class="answer block"></span></li>
+            <li>Selon vous, quelles informations ou quels outils manquent actuellement pour faciliter l'intégration, que devrait contenir notre livrable ?<span class="answer block"></span></li>
+          </ul>
+          <h4>Conclusion</h4>
+          <p><em>« Si nous résumons… Avez-vous des documents à nous transmettre ? Merci pour votre temps. »</em></p>
+          <ul class="interview">
+            <li>Avez-vous d'autres remarques ou suggestions à nous transmettre ?<span class="answer block"></span></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
 
   <footer class="site-footer">
     <div class="container footer-grid">

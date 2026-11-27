@@ -4,10 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Je suis enseignant — Lycée Edgar Quinet</title>
+  <link rel="icon" type="image/x-icon" href="../static/unnamed-removebg-preview.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" href="../static/css/content.css">
 </head>
 <body>
   <div class="topbar">
@@ -19,7 +21,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <span class="brand-mark">EQ</span>
+        <img src="../static/unnamed-removebg-preview.png" alt="" width="46" height="46">
         <span class="brand-text">
           <strong>Lycée Edgar Quinet</strong>
           <small>Bourg-en-Bresse</small>
@@ -28,11 +30,54 @@
       <nav class="main-nav" aria-label="Navigation principale">
         <ul>
         <li><a href="index.html">Accueil</a></li>
-        <li><a href="eleve.html">Élève</a></li>
-        <li><a href="etudiant.html">Étudiant</a></li>
-        <li><a href="enseignant.html" class="active">Enseignant</a></li>
-        <li><a href="lycee.html">Le lycée</a></li>
-        <li><a href="ressources.html">Ressources</a></li>
+        <li>
+          <a href="eleve.html">Élève</a>
+          <ul>
+            <li><a href="eleve.html#livret">Livret d'accueil élève</a></li>
+            <li><a href="eleve.html#parcours">Parcours d'intégration</a></li>
+            <li><a href="eleve.html">Vie au lycée</a></li>
+            <li><a href="eleve.html">Règlement intérieur</a></li>
+            <li><a href="eleve.html">Qui contacter ?</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="etudiant.html">Étudiant</a>
+          <ul>
+            <li><a href="etudiant.html#livret">Livrets d'accueil étudiant</a></li>
+            <li><a href="etudiant.html#parcours">Parcours d'intégration</a></li>
+            <li><a href="etudiant.html">Ma formation</a></li>
+            <li><a href="etudiant.html">Stages et entreprises</a></li>
+            <li><a href="etudiant.html">Vie étudiante</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="enseignant.html" class="active">Enseignant</a>
+          <ul>
+            <li><a href="enseignant.html#livret">Livret d'accueil enseignant</a></li>
+            <li><a href="enseignant.html">Parcours d'intégration</a></li>
+            <li><a href="enseignant.html">Outils numériques</a></li>
+            <li><a href="enseignant.html">Organisation pédagogique</a></li>
+            <li><a href="enseignant.html">Procédures administratives</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="lycee.html">Le lycée</a>
+          <ul>
+            <li><a href="lycee.html">Présentation et projet d'établissement</a></li>
+            <li><a href="lycee.html">Organigramme</a></li>
+            <li><a href="lycee.html">Filières et formations</a></li>
+            <li><a href="lycee.html">Calendrier de l'année</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="ressources.html">Ressources</a>
+          <ul>
+            <li><a href="ressources.html#livrets">Livrets d'accueil (PDF)</a></li>
+            <li><a href="ressources.html">Documents administratifs</a></li>
+            <li><a href="ressources.html">FAQ</a></li>
+            <li><a href="ressources.html#projet">Projet parcours élèves et étudiants</a></li>
+          </ul>
+        </li>
         <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -48,10 +93,10 @@
   <section class="section">
     <div class="container">
       <div class="card-grid">
-        <article class="card">
+        <article class="card card-download">
           <h2>Livret d'accueil enseignant</h2>
           <p>L'essentiel pour prendre ses fonctions dans l'établissement.</p>
-          <a href="#" class="card-link">En savoir plus →</a>
+          <a href="#livret" class="card-link">Télécharger le livret →</a>
         </article>
         <article class="card">
           <h2>Parcours d'intégration</h2>
@@ -77,6 +122,27 @@
     </div>
   </section>
 
+  <section class="section">
+    <div class="container">
+      <div class="group group-download" id="livret">
+        <div class="group-head">
+          <p class="tag tag-download">Livret PDF à télécharger</p>
+          <h2>Livret d'accueil enseignant</h2>
+        </div>
+        <div class="downloads">
+          <div class="download">
+            <img src="pdf/livret-accueil-enseignants.jpg" alt="Couverture : Livret d’accueil des enseignants" width="120" loading="lazy">
+            <div>
+              <h3>Livret d’accueil des enseignants</h3>
+              <p class="download-meta">Lycée Edgar Quinet · PDF, 11 pages, 1,2 Mo</p>
+              <a class="btn-primary" href="pdf/livret-accueil-enseignants.pdf" download>Télécharger</a>
+              <a href="pdf/livret-accueil-enseignants.pdf" target="_blank" rel="noopener">Ouvrir</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer class="site-footer">
     <div class="container footer-grid">

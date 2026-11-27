@@ -140,6 +140,48 @@ a:hover {
   color: var(--white);
 }
 
+/* ---------- Menus déroulants de la navigation ---------- */
+.main-nav li {
+  position: relative;
+}
+
+.main-nav li:has(> ul) > a::after {
+  content: " ▾";
+  font-size: 0.75em;
+}
+
+.main-nav li ul {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 60;
+  flex-direction: column;
+  gap: 0;
+  min-width: 240px;
+  padding: 8px;
+  background: var(--white);
+  border-top: 3px solid var(--blue);
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow-hover);
+}
+
+.main-nav li:hover > ul,
+.main-nav li:focus-within > ul {
+  display: flex;
+}
+
+/* les 3 derniers onglets ouvrent vers la gauche pour ne pas sortir de l'écran */
+.main-nav > ul > li:nth-last-child(-n+3) > ul {
+  left: auto;
+  right: 0;
+}
+
+.main-nav li ul a {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
 /* ---------- Hero (accueil) ---------- */
 .hero {
   background: linear-gradient(135deg, var(--blue-dark), var(--blue));

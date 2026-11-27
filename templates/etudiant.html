@@ -4,10 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Je suis étudiant — Lycée Edgar Quinet</title>
+  <link rel="icon" type="image/x-icon" href="../static/unnamed-removebg-preview.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" href="../static/css/content.css">
 </head>
 <body>
   <div class="topbar">
@@ -19,7 +21,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
-        <span class="brand-mark">EQ</span>
+        <img src="../static/unnamed-removebg-preview.png" alt="" width="46" height="46">
         <span class="brand-text">
           <strong>Lycée Edgar Quinet</strong>
           <small>Bourg-en-Bresse</small>
@@ -28,11 +30,54 @@
       <nav class="main-nav" aria-label="Navigation principale">
         <ul>
         <li><a href="index.html">Accueil</a></li>
-        <li><a href="eleve.html">Élève</a></li>
-        <li><a href="etudiant.html" class="active">Étudiant</a></li>
-        <li><a href="enseignant.html">Enseignant</a></li>
-        <li><a href="lycee.html">Le lycée</a></li>
-        <li><a href="ressources.html">Ressources</a></li>
+        <li>
+          <a href="eleve.html">Élève</a>
+          <ul>
+            <li><a href="eleve.html#livret">Livret d'accueil élève</a></li>
+            <li><a href="eleve.html#parcours">Parcours d'intégration</a></li>
+            <li><a href="eleve.html">Vie au lycée</a></li>
+            <li><a href="eleve.html">Règlement intérieur</a></li>
+            <li><a href="eleve.html">Qui contacter ?</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="etudiant.html" class="active">Étudiant</a>
+          <ul>
+            <li><a href="etudiant.html#livret">Livrets d'accueil étudiant</a></li>
+            <li><a href="etudiant.html#parcours">Parcours d'intégration</a></li>
+            <li><a href="etudiant.html">Ma formation</a></li>
+            <li><a href="etudiant.html">Stages et entreprises</a></li>
+            <li><a href="etudiant.html">Vie étudiante</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="enseignant.html">Enseignant</a>
+          <ul>
+            <li><a href="enseignant.html#livret">Livret d'accueil enseignant</a></li>
+            <li><a href="enseignant.html">Parcours d'intégration</a></li>
+            <li><a href="enseignant.html">Outils numériques</a></li>
+            <li><a href="enseignant.html">Organisation pédagogique</a></li>
+            <li><a href="enseignant.html">Procédures administratives</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="lycee.html">Le lycée</a>
+          <ul>
+            <li><a href="lycee.html">Présentation et projet d'établissement</a></li>
+            <li><a href="lycee.html">Organigramme</a></li>
+            <li><a href="lycee.html">Filières et formations</a></li>
+            <li><a href="lycee.html">Calendrier de l'année</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="ressources.html">Ressources</a>
+          <ul>
+            <li><a href="ressources.html#livrets">Livrets d'accueil (PDF)</a></li>
+            <li><a href="ressources.html">Documents administratifs</a></li>
+            <li><a href="ressources.html">FAQ</a></li>
+            <li><a href="ressources.html#projet">Projet parcours élèves et étudiants</a></li>
+          </ul>
+        </li>
         <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
@@ -48,15 +93,15 @@
   <section class="section">
     <div class="container">
       <div class="card-grid">
-        <article class="card">
+        <article class="card card-download">
           <h2>Livret d'accueil étudiant</h2>
           <p>Le guide complet pour démarrer son année dans de bonnes conditions.</p>
-          <a href="#" class="card-link">En savoir plus →</a>
+          <a href="#livret" class="card-link">Télécharger les livrets →</a>
         </article>
         <article class="card">
           <h2>Parcours d'intégration</h2>
           <p>S'intégrer rapidement dans sa promotion et dans l'établissement.</p>
-          <a href="#" class="card-link">En savoir plus →</a>
+          <a href="#parcours" class="card-link">En savoir plus →</a>
         </article>
         <article class="card">
           <h2>Ma formation</h2>
@@ -77,6 +122,393 @@
     </div>
   </section>
 
+  <section class="section">
+    <div class="container">
+      <div class="group group-download" id="livret">
+        <div class="group-head">
+          <p class="tag tag-download">Livrets PDF à télécharger</p>
+          <h2>Livrets d'accueil étudiant</h2>
+        </div>
+        <div class="downloads">
+          <div class="download">
+            <img src="pdf/livret-accueil-etudiants-bts-cpge.jpg" alt="Couverture : Livret d’accueil étudiants BTS, CPGE" width="120" loading="lazy">
+            <div>
+              <h3>Livret d’accueil étudiants BTS, CPGE</h3>
+              <p class="download-meta">Lycée Edgar Quinet · PDF, 13 pages, 0,9 Mo</p>
+              <a class="btn-primary" href="pdf/livret-accueil-etudiants-bts-cpge.pdf" download>Télécharger</a>
+              <a href="pdf/livret-accueil-etudiants-bts-cpge.pdf" target="_blank" rel="noopener">Ouvrir</a>
+            </div>
+          </div>
+          <div class="download">
+            <img src="pdf/guide-accueil-etudiants-post-bac-2026-2027.jpg" alt="Couverture : Guide d’accueil des étudiants post-bac" width="120" loading="lazy">
+            <div>
+              <h3>Guide d’accueil des étudiants post-bac</h3>
+              <p class="download-meta">Année scolaire 2026-2027 · PDF, 10 pages, 5,1 Mo</p>
+              <a class="btn-primary" href="pdf/guide-accueil-etudiants-post-bac-2026-2027.pdf" download>Télécharger</a>
+              <a href="pdf/guide-accueil-etudiants-post-bac-2026-2027.pdf" target="_blank" rel="noopener">Ouvrir</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="group" id="parcours">
+        <div class="group-head">
+          <p class="tag">À consulter en ligne</p>
+          <h2>Parcours d'intégration</h2>
+        </div>
+        <article class="doc">
+          <p class="doc-label">Projet parcours élèves et étudiants</p>
+          <h3>Parcours d’intégration détaillé – cible: nouveaux élèves et étudiants</h3>
+          <h4>1. Avant l’arrivée</h4>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th><strong>Actions prévues</strong></th>
+                  <th><strong>Responsables</strong></th>
+                  <th><strong>Outil ou document</strong></th>
+                  <th><strong>Moment</strong></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Distribuer le livret d’accueil, la liste des fournitures scolaires ainsi que les formulaires concernant la demi-pension et les demandes de bourse.</td>
+                  <td>Secrétariat élèves ou scolarité.</td>
+                  <td>Livrets des équipes 2 et 3.</td>
+                  <td>Inscription</td>
+                </tr>
+                <tr>
+                  <td>Transmettre le planning de rentrée et procéder à l’activation du compte ENT.</td>
+                  <td>Vie scolaire, professeurs ou référents</td>
+                  <td>Planning de rentrée, message sur l’ENT</td>
+                  <td>Fin des vacances d’été</td>
+                </tr>
+                <tr>
+                  <td>Élaborer les listes des élèves par classe, attribuer les salles et préparer les kits nécessaires.</td>
+                  <td>CPE, professeur ou référent</td>
+                  <td>Check-list</td>
+                  <td>Veille de la rentrée</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>2. Le jour de l’arrivée</h4>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th><strong>Actions prévues</strong></th>
+                  <th><strong>Responsables</strong></th>
+                  <th><strong>Outil ou document</strong></th>
+                  <th><strong>Quand</strong></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Accueillir les nouveaux arrivants et les orienter.</td>
+                  <td>Proviseur ou professeur principal</td>
+                  <td>Planning de rentrée.</td>
+                  <td>Jour de la rentrée.</td>
+                </tr>
+                <tr>
+                  <td>Distribuer les emplois du temps, les carnets de correspondance ou les documents nécessaires.</td>
+                  <td>Proviseur ou professeur principal</td>
+                  <td>Kit de bienvenue.</td>
+                  <td>Le jour de l’arrivée.</td>
+                </tr>
+                <tr>
+                  <td>Accompagner les nouveaux arrivants dans la découverte de leur établissement scolaire.</td>
+                  <td>CPE, élèves délégués…</td>
+                  <td>Planning de rentrée ; plan ou kit de bienvenue</td>
+                  <td>Première semaine de la rentrée</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>3. Les mois qui suivent</h4>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th><strong>Actions prévues</strong></th>
+                  <th><strong>Responsables</strong></th>
+                  <th><strong>Outil ou document</strong></th>
+                  <th><strong>Quand</strong></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Faire un entretien avec chacun des élèves</td>
+                  <td>Professeur principal ou référent.</td>
+                  <td>Plan et kit de bienvenue.</td>
+                  <td>Premier mois suite à la rentrée.</td>
+                </tr>
+                <tr>
+                  <td>Recueillir leur avis sur leur intégration et les outils proposés.</td>
+                  <td>Vie scolaire, professeur principal/référent</td>
+                  <td>Questionnaire de satisfaction (anonyme)</td>
+                  <td>Au cours du semestre, après une première période d’intégration.</td>
+                </tr>
+                <tr>
+                  <td>Analyser les réponses et identifier les améliorations possibles du parcours.</td>
+                  <td>CPE, conseil de classe</td>
+                  <td>Tableau de suivi et bilan des questionnaires (anonymes).</td>
+                  <td>Fin du premier semestre</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Trois vérifications</h4>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th><strong>Vérification</strong></th>
+                  <th><strong>Résultat</strong></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Les trois temps sont-ils couverts?</td>
+                  <td>Oui : avant l’arrivée, le jour de l’arrivée et le semestre qui suit sont tous les trois présents.</td>
+                </tr>
+                <tr>
+                  <td>Chaque action a-t-elle un responsable?</td>
+                  <td>Oui : un acteur ou une fonction est indiqué pour chaque action. Les fonctions exactes devront être confirmées avec le lycée.</td>
+                </tr>
+                <tr>
+                  <td>Les outils sont-ils adaptés à la cible?</td>
+                  <td>Oui : les supports d’information, le planning, le kit de bienvenue, la check-list, la trame et le questionnaire sont destinés aux nouveaux élèves et étudiants. Les documents administratifs restent à gérer par les services compétents.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <details class="doc" id="planning">
+          <summary>
+            <h3>Planning de rentrée des nouveaux étudiants</h3>
+          </summary>
+          <h4>JOUR 1 – ACCUEIL ET PRÉSENTATION DU BTS</h4>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Horaires</th>
+                  <th>Activité(s)</th>
+                  <th>Responsable(s)</th>
+                  <th>Outil</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>8 H 00</td>
+                  <td>Accueillir les étudiants par le proviseur adjoint, puis les orienter vers leur classe respective.</td>
+                  <td>Proviseur adjoint, professeur référent BTS</td>
+                  <td>Planning de rentrée</td>
+                </tr>
+                <tr>
+                  <td>9 H 00</td>
+                  <td>Présenter le référentiel, l'organisation de la section et les stages.</td>
+                  <td>DDFPT / professeur référent BTS</td>
+                  <td>Emploi du temps, livret (rubrique « organisation »)</td>
+                </tr>
+                <tr>
+                  <td>10 H 00 </td>
+                  <td>Présenter le statut étudiant et le règlement intérieur.</td>
+                  <td>Proviseur adjoint </td>
+                  <td>Règlement intérieur</td>
+                </tr>
+                <tr>
+                  <td>11 H 00</td>
+                  <td>Présenter la vie scolaire, les absences et les retards.</td>
+                  <td>CPE</td>
+                  <td>Livret</td>
+                </tr>
+                <tr>
+                  <td>12 H 00</td>
+                  <td colspan="3">Repas</td>
+                </tr>
+                <tr>
+                  <td>14 H 00<br>18 H 00</td>
+                  <td colspan="3">Reprise des cours en fonction de l’emploi du temps des classes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>JOUR 2 – DÉCOUVERTE DE L'ÉTABLISSEMENT</h4>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Horaires</th>
+                  <th>Activité(s)</th>
+                  <th>Responsable(s)</th>
+                  <th>Outil</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>8 H 00</td>
+                  <td>Visiter le CDI et présenter ses ressources.</td>
+                  <td>Professeur référent /<br>Élèves délégués de l'année précédente</td>
+                  <td>Plan du livret, kit de bienvenue</td>
+                </tr>
+                <tr>
+                  <td>9 H 00 </td>
+                  <td>Présenter l'infirmerie et son fonctionnement.</td>
+                  <td>Professeur principal / Élèves délégués de l'année précédente</td>
+                  <td>Plan du livret, kit de bienvenue</td>
+                </tr>
+                <tr>
+                  <td>10 H 00 </td>
+                  <td>Découvrir le self, les salles de cours et salle de ressources.</td>
+                  <td>Professeur principal / Élèves délégués de l'année précédente</td>
+                  <td>Plan du livret, kit de bienvenue</td>
+                </tr>
+                <tr>
+                  <td>12 H 00</td>
+                  <td colspan="3">Repas</td>
+                </tr>
+                <tr>
+                  <td>14 H 00<br>18 H 00</td>
+                  <td colspan="3">Reprise des cours en fonction de l’emploi du temps des classes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="doc" id="checklist">
+          <summary>
+            <h3>CHECK-LIST – ACCUEIL DU NOUVEL ARRIVANT</h3>
+          </summary>
+          <h4>1. PRÉPARER L’ACCUEIL</h4>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th><strong>Tâche</strong></th>
+                  <th><strong>Qui ?</strong></th>
+                  <th><strong>Quand ?</strong></th>
+                  <th><strong>Outil / document</strong></th>
+                  <th><strong>Fait</strong></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Préparer et remettre un kit de bienvenue aux nouveaux arrivants</td>
+                  <td>Assistant</td>
+                  <td>Avant l’arrivée</td>
+                  <td>Kit de bienvenue</td>
+                  <td class="center">☐</td>
+                </tr>
+                <tr>
+                  <td>Élaborer le programme d’accueil de la journée de rentrée</td>
+                  <td>Assistant, responsable</td>
+                  <td>Avant l’arrivée</td>
+                  <td>Planning de rentrée</td>
+                  <td class="center">☐</td>
+                </tr>
+                <tr>
+                  <td>Créer un support présentant le lycée et ses formations</td>
+                  <td>Service RH</td>
+                  <td>Avant l’arrivée</td>
+                  <td>Supports d’information</td>
+                  <td class="center">☐</td>
+                </tr>
+                <tr>
+                  <td>Communiquer aux élèves la date, le lieu et l’heure de leur rentrée</td>
+                  <td>Service informatique</td>
+                  <td>Avant l’arrivée</td>
+                  <td>Mail professionnel</td>
+                  <td class="center">☐</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>2. ACCUEILLIR ET ORIENTER</h4>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th><strong>Tâche</strong></th>
+                  <th><strong>Qui ?</strong></th>
+                  <th><strong>Quand ?</strong></th>
+                  <th><strong>Outil / document</strong></th>
+                  <th><strong>Fait</strong></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Accueillir les nouveaux arrivants à leur arrivée</td>
+                  <td>Vie scolaire / professeurs</td>
+                  <td>Le jour de la rentrée</td>
+                  <td>Kit de bienvenue</td>
+                  <td class="center">☐</td>
+                </tr>
+                <tr>
+                  <td>Présenter les premières informations pratiques aux nouveaux arrivants</td>
+                  <td>Professeurs</td>
+                  <td>Le jour de la rentrée</td>
+                  <td>Planning de rentrée</td>
+                  <td class="center">☐</td>
+                </tr>
+                <tr>
+                  <td>Orienter les nouveaux arrivants vers les interlocuteurs utiles</td>
+                  <td>Vie scolaire</td>
+                  <td>Le jour de la rentrée</td>
+                  <td>Supports d’information</td>
+                  <td class="center">☐</td>
+                </tr>
+                <tr>
+                  <td>Présenter les principaux repères et lieux de l’établissement</td>
+                  <td>Professeurs</td>
+                  <td>Le jour de la rentrée</td>
+                  <td>Check-list</td>
+                  <td class="center">☐</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>3. ASSURER LE SUIVI ET ÉVALUER L’ACCUEIL</h4>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th><strong>Tâche</strong></th>
+                  <th><strong>Qui ?</strong></th>
+                  <th><strong>Quand ?</strong></th>
+                  <th><strong>Outil / document</strong></th>
+                  <th><strong>Fait</strong></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Organiser un entretien ou un point de suivi avec les nouveaux arrivants</td>
+                  <td>Professeurs principaux</td>
+                  <td>Au cours du semestre</td>
+                  <td>Questionnaire anonyme</td>
+                  <td class="center">☐</td>
+                </tr>
+                <tr>
+                  <td>Élaborer et transmettre un questionnaire afin de recueillir les attentes et les besoins des nouveaux arrivants</td>
+                  <td>CPE/professeurs référents</td>
+                  <td>Au cours du semestre</td>
+                  <td>Questionnaire de satisfaction</td>
+                  <td class="center">☐</td>
+                </tr>
+                <tr>
+                  <td>Analyser les réponses au questionnaire et repérer les améliorations possibles</td>
+                  <td>CPE/professeurs référents</td>
+                  <td>À la fin du semestre</td>
+                  <td>Résultats du questionnaire</td>
+                  <td class="center">☐</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
 
   <footer class="site-footer">
     <div class="container footer-grid">
