@@ -2,60 +2,488 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Admin</title>
-</head>
-<body>
-  <h1>Admin</h1>
+  <title>Administration — Lycée Edgar Quinet</title>
+  <link rel="icon" type="image/x-icon" href="/static/unnamed-removebg-preview.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <style>
+    .admin-badge {
+      background: var(--yellow);
+      color: var(--text);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid var(--blue);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 18px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-outline:hover { background: var(--blue); color: var(--white); }
 
-  <h2>Livrets</h2>
-  <ul id="files"></ul>
-
-  <h2>Ajouter ou remplacer</h2>
-  <p>Un fichier avec le même nom remplace l'ancien.</p>
-  <input type="file" id="picker" multiple accept=".pdf,.jpg,.jpeg,.png">
-  <button id="send">Envoyer</button>
-
-  <p id="status"></p>
-
-  <script>
-    const list = document.getElementById("files");
-    const picker = document.getElementById("picker");
-    const status = document.getElementById("status");
-
-    async function load() {
-      const response = await fetch("/admin/files");
-      const text = await response.text();
-      list.replaceChildren();
-      for (const name of text.split("\n").filter(Boolean)) {
-        const item = document.createElement("li");
-        const link = document.createElement("a");
-        link.href = "/pdf/" + encodeURIComponent(name);
-        link.target = "_blank";
-        link.textContent = name;
-        const remove = document.createElement("button");
-        remove.textContent = "Supprimer";
-        remove.onclick = async () => {
-          if (!confirm("Supprimer " + name + " ?")) return;
-          const r = await fetch("/admin/files/" + encodeURIComponent(name), { method: "DELETE" });
-          status.textContent = await r.text();
-          load();
-        };
-        item.append(link, " ", remove);
-        list.append(item);
-      }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .admin-grid { grid-template-columns: 1fr; }
+      .admin-grid aside { order: -1; }
     }
 
-    document.getElementById("send").onclick = async () => {
-      if (picker.files.length === 0) return;
-      const form = new FormData();
-      for (const file of picker.files) form.append("file", file);
-      status.textContent = "Envoi…";
-      const r = await fetch("/admin/files", { method: "POST", body: form });
-      status.textContent = await r.text();
-      picker.value = "";
-      load();
+    .panel {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+    }
+    .panel + .panel { margin-top: 24px; }
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 500px) {
+      .cover { flex-basis: 64px; height: 86px; }
+      .livret { gap: 14px; }
+    }
+    .panel h2 { font-size: 1.15rem; color: var(--blue-dark); }
+    .count { color: var(--text-light); font-size: 0.85rem; }
+
+    /* ---------- Liste des livrets ---------- */
+    .livret {
+      display: flex;
+      gap: 18px;
+      padding: 18px 0;
+      border-top: 1px solid #eee;
+    }
+    .livret:first-child { border-top: none; padding-top: 0; }
+    .cover {
+      flex: 0 0 84px;
+      height: 112px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--blue-light);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover-empty { color: var(--blue); font-weight: 800; font-size: 0.85rem; text-align: center; line-height: 1.3; }
+    .cover-empty small { display: block; font-weight: 600; font-size: 0.68rem; color: var(--text-light); }
+    .info { flex: 1; min-width: 0; }
+    .info h3 { font-size: 1rem; margin-bottom: 2px; }
+    .file {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 7px 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, filter 0.15s ease;
+    }
+    .btn-main { background: var(--yellow); color: var(--text); }
+    .btn-main:hover { filter: brightness(0.95); }
+    .btn-soft { background: var(--blue-light); color: var(--blue-dark); }
+    .btn-soft:hover { background: #d4e8f6; color: var(--blue-dark); }
+    .btn-danger { background: transparent; color: #c62828; border-color: #f1c4c4; }
+    .btn-danger:hover { background: #fdecec; }
+
+    .empty {
+      text-align: center;
+      color: var(--text-light);
+      padding: 30px 10px;
+    }
+    .other {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid #eee;
+      font-size: 0.88rem;
+    }
+    .other:first-child { border-top: none; }
+
+    /* ---------- Zone d'envoi ---------- */
+    .dropzone {
+      display: block;
+      border: 2px dashed #9cc7e4;
+      border-radius: var(--radius);
+      background: var(--blue-light);
+      text-align: center;
+      padding: 34px 18px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .dropzone:hover, .dropzone.over { border-color: var(--blue); background: #d9ecf8; }
+    .dropzone-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 1.6rem;
+      line-height: 52px;
+      font-weight: 700;
+    }
+    .dropzone strong { display: block; color: var(--blue-dark); }
+    .dropzone span { font-size: 0.85rem; color: var(--text-light); }
+
+    .tips h3 { font-size: 0.95rem; color: var(--blue-dark); margin-bottom: 10px; }
+    .tips ul { list-style: none; display: grid; gap: 10px; }
+    .tips li {
+      font-size: 0.86rem;
+      padding-left: 14px;
+      border-left: 3px solid var(--yellow);
+    }
+
+    /* ---------- Notifications ---------- */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      max-width: 360px;
+      background: var(--blue-dark);
+      color: var(--white);
+      padding: 14px 18px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      font-size: 0.9rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; visibility: visible; transform: none; }
+    .toast.error { background: #c62828; }
+    .progress { height: 4px; background: rgba(255, 255, 255, 0.25); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+    .progress div { height: 100%; width: 0; background: var(--yellow); transition: width 0.1s linear; }
+
+    /* ---------- Fenêtre de confirmation ---------- */
+    dialog {
+      margin: auto;
+      border: none;
+      border-radius: var(--radius);
+      padding: 26px;
+      max-width: 420px;
+      width: calc(100% - 40px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+      font-family: inherit;
+      color: var(--text);
+    }
+    dialog::backdrop { background: rgba(1, 92, 154, 0.35); }
+    dialog h2 { font-size: 1.1rem; color: var(--blue-dark); margin-bottom: 8px; }
+    dialog p { font-size: 0.92rem; margin-bottom: 20px; }
+    dialog .actions { justify-content: flex-end; }
+    #confirm-yes { background: #c62828; color: var(--white); border-color: #c62828; }
+    #confirm-yes:hover { filter: brightness(0.92); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Espace administration — accès réservé</span>
+      <span>Lycée Edgar Quinet · Bourg-en-Bresse</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <img src="/static/unnamed-removebg-preview.png" alt="" width="46" height="46">
+        <span class="brand-text">
+          <strong>Lycée Edgar Quinet <span class="admin-badge">Admin</span></strong>
+          <small>Gestion des documents du site</small>
+        </span>
+      </a>
+      <a href="/" target="_blank" rel="noopener" class="btn-outline">Voir le site ↗</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Livrets d'accueil</h1>
+      <p>Ajoutez, remplacez ou supprimez les livrets PDF et leurs couvertures. Les changements sont visibles immédiatement sur le site.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container admin-grid">
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Livrets en ligne</h2>
+            <span class="count" id="count"></span>
+          </div>
+          <div id="livrets"><p class="empty">Chargement…</p></div>
+        </div>
+
+        <div class="panel" id="others-panel" hidden>
+          <div class="panel-head">
+            <h2>Autres fichiers</h2>
+            <span class="count">images sans livret associé</span>
+          </div>
+          <div id="others"></div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="panel">
+          <h2 style="margin-bottom: 16px">Ajouter un fichier</h2>
+          <label class="dropzone" id="dropzone" for="picker">
+            <div class="dropzone-icon">+</div>
+            <strong>Glissez vos fichiers ici</strong>
+            <span>ou cliquez pour les choisir<br>PDF, JPG ou PNG</span>
+          </label>
+          <input type="file" id="picker" multiple accept=".pdf,.jpg,.jpeg,.png" hidden>
+        </div>
+
+        <div class="panel tips">
+          <h3>Bon à savoir</h3>
+          <ul>
+            <li>Pour mettre un livret à jour, utilisez <strong>Remplacer le PDF</strong> : le lien sur le site reste le même.</li>
+            <li>La couverture est une image JPG qui porte le même nom que le PDF.</li>
+            <li>Les noms de fichiers sont nettoyés automatiquement (sans accents ni espaces).</li>
+            <li>Un <strong>nouveau</strong> livret doit ensuite être ajouté aux pages du site par l'équipe webapp.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <dialog id="confirm">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <div class="actions">
+      <button class="btn btn-soft" value="no" id="confirm-no">Annuler</button>
+      <button class="btn btn-danger" value="yes" id="confirm-yes">Supprimer</button>
+    </div>
+  </dialog>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const stamp = () => "?t=" + Date.now();
+
+    // ---------- Petits utilitaires ----------
+    function split(name) {
+      const dot = name.lastIndexOf(".");
+      return [name.slice(0, dot), name.slice(dot + 1).toLowerCase()];
+    }
+
+    function cleanName(name) {
+      let [base, ext] = split(name);
+      if (ext === "jpeg") ext = "jpg";
+      base = base.normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      return (base || "fichier") + "." + ext;
+    }
+
+    // Titres affichés sur le site pour les livrets existants.
+    const TITLES = {
+      "guide-accueil-eleves-2026-2027": "Guide d’accueil des nouveaux élèves 2026-2027",
+      "guide-accueil-etudiants-post-bac-2026-2027": "Guide d’accueil des étudiants post-bac 2026-2027",
+      "livret-accueil-etudiants-bts-cpge": "Livret d’accueil étudiants BTS, CPGE",
+      "livret-accueil-enseignants": "Livret d’accueil des enseignants",
     };
+
+    function prettyTitle(base) {
+      if (TITLES[base]) return TITLES[base];
+      const text = base.replace(/[-_]+/g, " ").trim();
+      return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+
+    function el(tag, props = {}, ...children) {
+      const node = Object.assign(document.createElement(tag), props);
+      node.append(...children);
+      return node;
+    }
+
+    // ---------- Notifications ----------
+    let toastTimer;
+    function toast(message, error = false, sticky = false) {
+      const box = $("toast");
+      box.className = "toast show" + (error ? " error" : "");
+      box.replaceChildren(message);
+      clearTimeout(toastTimer);
+      if (!sticky) toastTimer = setTimeout(() => box.classList.remove("show"), 3500);
+      return box;
+    }
+
+    // ---------- Confirmation ----------
+    function ask(title, text) {
+      $("confirm-title").textContent = title;
+      $("confirm-text").textContent = text;
+      $("confirm").showModal();
+      return new Promise((resolve) => {
+        $("confirm-yes").onclick = () => { $("confirm").close(); resolve(true); };
+        $("confirm-no").onclick = () => { $("confirm").close(); resolve(false); };
+      });
+    }
+
+    // ---------- Envoi avec barre de progression ----------
+    function upload(files) {
+      return new Promise((resolve) => {
+        const form = new FormData();
+        for (const file of files) form.append("file", file);
+
+        const bar = el("div");
+        const box = toast("", false, true);
+        box.append("Envoi de " + files.length + " fichier(s)…", el("div", { className: "progress" }, bar));
+
+        const request = new XMLHttpRequest();
+        request.open("POST", "/admin/files");
+        request.upload.onprogress = (e) => {
+          if (e.lengthComputable) bar.style.width = (e.loaded / e.total) * 100 + "%";
+        };
+        request.onload = () => {
+          const ok = request.status < 300;
+          toast(ok ? "✓ " + request.responseText : "Erreur : " + request.responseText, !ok);
+          resolve(ok);
+        };
+        request.onerror = () => { toast("Erreur réseau, réessayez.", true); resolve(false); };
+        request.send(form);
+      });
+    }
+
+    function pick(accept) {
+      return new Promise((resolve) => {
+        const input = el("input", { type: "file", accept });
+        input.onchange = () => resolve(input.files[0] || null);
+        input.click();
+      });
+    }
+
+    async function replace(targetName, accept) {
+      const file = await pick(accept);
+      if (!file) return;
+      const [, ext] = split(cleanName(file.name));
+      const [, wanted] = split(targetName);
+      if (ext !== wanted) {
+        toast("Ce fichier doit être un ." + wanted.toUpperCase(), true);
+        return;
+      }
+      if (await upload([new File([file], targetName, { type: file.type })])) load();
+    }
+
+    async function remove(names, title) {
+      const text = names.length > 1
+        ? "Le PDF et sa couverture seront supprimés du site. Cette action est définitive."
+        : "Le fichier « " + names[0] + " » sera supprimé du site. Cette action est définitive.";
+      if (!(await ask("Supprimer « " + title + " » ?", text))) return;
+      for (const name of names) {
+        const response = await fetch("/admin/files/" + encodeURIComponent(name), { method: "DELETE" });
+        if (!response.ok) { toast("Erreur : " + (await response.text()), true); load(); return; }
+      }
+      toast("✓ « " + title + " » supprimé");
+      load();
+    }
+
+    // ---------- Affichage de la liste ----------
+    async function load() {
+      const response = await fetch("/admin/files");
+      if (!response.ok) { $("livrets").replaceChildren(el("p", { className: "empty", textContent: "Impossible de charger la liste." })); return; }
+      const names = (await response.text()).split("\n").filter(Boolean);
+      const set = new Set(names);
+
+      const pdfs = names.filter((n) => split(n)[1] === "pdf");
+      const covers = new Set();
+      const list = $("livrets");
+      list.replaceChildren();
+
+      for (const pdf of pdfs) {
+        const [base] = split(pdf);
+        const cover = [base + ".jpg", base + ".jpeg", base + ".png"].find((c) => set.has(c));
+        if (cover) covers.add(cover);
+        const coverName = cover || base + ".jpg";
+        const title = prettyTitle(base);
+
+        const coverBox = el("div", { className: "cover" },
+          cover
+            ? el("img", { src: "/pdf/" + encodeURIComponent(cover) + stamp(), alt: "" })
+            : el("div", { className: "cover-empty", innerHTML: "PDF<small>sans couverture</small>" }));
+
+        const actions = el("div", { className: "actions" },
+          el("a", { className: "btn btn-soft", href: "/pdf/" + encodeURIComponent(pdf), target: "_blank", rel: "noopener", textContent: "Ouvrir" }),
+          el("button", { className: "btn btn-main", textContent: "Remplacer le PDF", onclick: () => replace(pdf, ".pdf") }),
+          el("button", { className: "btn btn-soft", textContent: cover ? "Changer la couverture" : "Ajouter une couverture", onclick: () => replace(coverName, "." + split(coverName)[1]) }),
+          el("button", { className: "btn btn-danger", textContent: "Supprimer", onclick: () => remove(cover ? [pdf, cover] : [pdf], title) }));
+
+        list.append(el("article", { className: "livret" },
+          coverBox,
+          el("div", { className: "info" },
+            el("h3", { textContent: title }),
+            el("p", { className: "file", textContent: pdf }),
+            actions)));
+      }
+
+      if (pdfs.length === 0) {
+        list.append(el("p", { className: "empty", textContent: "Aucun livret pour le moment. Ajoutez un PDF avec la zone à droite." }));
+      }
+      $("count").textContent = pdfs.length + (pdfs.length > 1 ? " livrets" : " livret");
+
+      const others = names.filter((n) => split(n)[1] !== "pdf" && !covers.has(n));
+      $("others-panel").hidden = others.length === 0;
+      $("others").replaceChildren(...others.map((name) =>
+        el("div", { className: "other" },
+          el("a", { href: "/pdf/" + encodeURIComponent(name), target: "_blank", rel: "noopener", textContent: name }),
+          el("button", { className: "btn btn-danger", textContent: "Supprimer", onclick: () => remove([name], name) }))));
+    }
+
+    // ---------- Zone d'envoi ----------
+    async function sendFiles(fileList) {
+      const allowed = ["pdf", "jpg", "png"];
+      const files = [];
+      for (const file of fileList) {
+        const name = cleanName(file.name);
+        if (!allowed.includes(split(name)[1])) { toast("« " + file.name + " » n'est pas un PDF, JPG ou PNG.", true); return; }
+        files.push(new File([file], name, { type: file.type }));
+      }
+      if (files.length && (await upload(files))) load();
+    }
+
+    const zone = $("dropzone");
+    $("picker").onchange = (e) => { sendFiles(e.target.files); e.target.value = ""; };
+    zone.ondragover = (e) => { e.preventDefault(); zone.classList.add("over"); };
+    zone.ondragleave = () => zone.classList.remove("over");
+    zone.ondrop = (e) => { e.preventDefault(); zone.classList.remove("over"); sendFiles(e.dataTransfer.files); };
 
     load();
   </script>
