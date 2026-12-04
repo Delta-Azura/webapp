@@ -5,6 +5,12 @@ use axum::response::IntoResponse;
 use axum::routinjg::{get, post};
 use r2d2_sqlite::SqliteConnectionManager;
 use tower_http::service::ServeDir;
+use axum::http::header::{CACHE_CONTROL, CONTENT_TYPE};
+use axum::response::IntoResponse;
+use axum::routing::{get, post};
+use r2d2_sqlite::SqliteConnectionManager;
+use tower_http::services::ServeDir;
+use std::sync::Arc;
 
 type Pool = r2d2::Pool<SqliteConnectionManager>;
 
@@ -26,7 +32,7 @@ impl Config {
                 .trim_end_matches('/')
                 .to_string(),
             
-            media_dir: read("MEDIA_DIR").unwrap_or_else(|| "./media"to_string()),
+            media_dir: read("MEDIA_DIR").unwrap_or_else(|| "./media".to_string()),
             admin_user: read("ADMIN_USER").unwrap_or_else(|| "admin".to_string()),
             admin_password: read("ADMIN_PASSWORD"),
             notify_email: read("NOTIFY_EMAIL"),
@@ -65,7 +71,7 @@ async fn main() -> anyhow::Result<()> {
         std::fs::create_dir_all(folder)?;
     }
     let manager = SqliteConnectionManager::file(&path)
-        .with_init(|l| l.execute_batch("PRAGMA foreign_keys = ON; PGRAMA busy_timeout = 5000;"));
+        .with_init(|l| l.execute_batch("PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;"));
     let pool = Pool::new(manager)?;
     manage::init(&*pool.get()?)?;
 
@@ -80,5 +86,5 @@ async fn main() -> anyhow::Result<()> {
     }
     let http = reqwest::Client::builder().timeout(std::time::Duration::from_secs(20)).build()?;
     let media_dir = cfg.media_dir.clone();
-    let state = AppState { pool,  cfg: Arc::new(cfg), http, mail };
+    let state = AppState { pool,  cfg: Arc::new(cfg), http, mailer };
 }

@@ -131,7 +131,7 @@ a:hover {
 }
 
 .main-nav a:hover {
-  background: var(--blue-light);
+  background: var(--yellow);
   color: var(--blue-dark);
 }
 
